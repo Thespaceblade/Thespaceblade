@@ -6,6 +6,19 @@ My work spans research-driven ML, analytics engineering, and full-stack data pro
 
 ---
 
+## Featured Projects
+
+| Project | Stack | What it is |
+| --- | --- | --- |
+| [**Flappy Fly**](https://github.com/Thespaceblade/flappy-fly) | **C** · Python · PyTorch | Headless C Flappy Bird env + MaleCNS connectome readout experiments (real vs topology-shuffled controls) |
+| [F1 Corner Analysis](https://f1-corner-analysis.vercel.app) | Next.js · Python | Corner entry / apex / exit telemetry with race + season review |
+| [SQL Column Extractor](https://github.com/Thespaceblade/SQL-Column-Extractor) | Python | AST lineage engine across five SQL dialects |
+| [TarHeelRatings](https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe) | JavaScript | Chrome extension putting RateMyProfessors into UNC ConnectCarolina |
+
+Portfolio: [jasonindata.com](https://jasonindata.com)
+
+---
+
 ## Tech Stack
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
@@ -18,7 +31,7 @@ My work spans research-driven ML, analytics engineering, and full-stack data pro
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
 ![Next.js](https://img.shields.io/badge/next.js-black?style=for-the-badge&logo=next.js&logoColor=white)
-![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![Flask](https://img.shields.io/badge/flask-black?style=for-the-badge&logo=flask&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
