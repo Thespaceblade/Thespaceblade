@@ -11,7 +11,7 @@ My work spans research-driven ML, analytics engineering, and full-stack data pro
 | Project | Stack | What it is |
 | --- | --- | --- |
 | [**Flappy Fly**](https://github.com/Thespaceblade/flappy-fly) | **C** · Python · PyTorch | Headless C Flappy Bird env + MaleCNS connectome readout experiments (real vs topology-shuffled controls) |
-| [F1 Corner Analysis](https://f1-corner-analysis.vercel.app) | Next.js · Python | Corner entry / apex / exit telemetry with race + season review |
+| [F1 Corner Analysis](https://f1-corner-analysis.proudmoss-478c2e70.northcentralus.azurecontainerapps.io) | Next.js · Python | Corner entry / apex / exit telemetry with race + season review |
 | [SQL Column Extractor](https://github.com/Thespaceblade/SQL-Column-Extractor) | Python | AST lineage engine across five SQL dialects |
 | [TarHeelRatings](https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe) | JavaScript | Chrome extension putting RateMyProfessors into UNC ConnectCarolina |
 
