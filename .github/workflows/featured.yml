@@ -1,0 +1,28 @@
+name: Sync featured project
+
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the site
+        run: timeout 90 google-chrome --headless --disable-gpu --window-size=1440,900 --virtual-time-budget=15000 --dump-dom https://jasonindata.com > /tmp/page.html
+      - name: Redraw the profile
+        run: python3 sync.py /tmp/page.html
+      - name: Commit if it changed
+        run: |
+          git add README.md featured-dark.svg featured-light.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Feature the project shown on jasonindata.com"
+          git push

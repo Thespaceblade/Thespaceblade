@@ -1,7 +1,6 @@
 """Draws the profile card: one real F1 qualifying lap, replayed at real speed.
 
-Position and speed come from OpenF1 (lap.json). Run `python3 lap/build.py`
-to regenerate dark.svg and light.svg. Standard library only.
+Position and speed come from OpenF1 (f1_lap.json).
 """
 import json
 import math
@@ -98,7 +97,6 @@ text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberati
 '''
 
 
-if __name__ == "__main__":
-    data = json.loads((HERE / "lap.json").read_text())
-    for name in THEMES:
-        (HERE / f"{name}.svg").write_text(build(name, data))
+
+def render(theme, _info):
+    return build(theme, json.loads((HERE / "f1_lap.json").read_text()))
