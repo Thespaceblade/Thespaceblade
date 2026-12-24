@@ -12,15 +12,30 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "scenes"))
 
 GH = "https://github.com/Thespaceblade/"
-# title on the site: (link, one line, scene)
+# title on the site: (link, media or scene). Media is a recorded reel in media/; a scene is drawn by scenes/.
 PROJECTS = {
-    "616 NYC": ("https://616nyc.jasonindata.com", "the MCU's New York, on a real 3D model of the city", "nyc616"),
-    "F1 Corner Analysis": ("https://f1.jasonindata.com", "corner entry, apex and exit telemetry for every race", "f1_lap"),
-    "Flappy Fly": (GH + "flappy-fly", "teaching a fruit-fly connectome to play Flappy Bird", "flow"),
-    "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "column lineage across five SQL dialects", "flow"),
+    "616 NYC": ("https://616nyc.jasonindata.com", "media/616-nyc"),
+    "F1 Corner Analysis": ("https://f1.jasonindata.com", "f1_lap"),
+    "Flappy Fly": (GH + "flappy-fly", "flow"),
+    "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "flow"),
 }
-ALWAYS = ("[TarHeelRatings](https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe)",
-          "RateMyProfessors inside UNC course registration")
+LINKS = {t: p[0] for t, p in PROJECTS.items()} | {
+    "TarHeelRatings": "https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe",
+    "jasonindata.com": "https://jasonindata.com",
+}
+
+
+def picture(title, scene):
+    alt = f'alt="Featured project: {html.escape(title)}" width="100%"'
+    if scene.startswith("media/"):
+        return f'''<source media="(prefers-reduced-motion: reduce)" srcset="{scene}.jpg">
+    <source type="image/avif" srcset="{scene}.avif">
+    <img src="{scene}.webp" {alt}>'''
+    render = importlib.import_module(scene).render
+    for theme in ("dark", "light"):
+        (ROOT / f"featured-{theme}.svg").write_text(render(theme, {"title": title}))
+    return f'''<source media="(prefers-color-scheme: dark)" srcset="featured-dark.svg">
+    <img src="featured-light.svg" {alt}>'''
 
 
 def main():
@@ -30,21 +45,17 @@ def main():
     title = html.unescape(found.group(1)).strip()
     if not re.fullmatch(r"[\w .,:'&+/-]+", title):
         sys.exit(f"Unexpected project title: {title!r}")
-    link, _, scene = PROJECTS.get(title, ("https://jasonindata.com", "", "flow"))
-    render = importlib.import_module(scene).render
-    for theme in ("dark", "light"):
-        (ROOT / f"featured-{theme}.svg").write_text(render(theme, {"title": title}))
-    rows = [f"**[{t}]({p[0]})** &nbsp; {p[1]}" for t, p in PROJECTS.items()] + [f"**{ALWAYS[0]}** &nbsp; {ALWAYS[1]}"]
+    link, scene = PROJECTS.get(title, ("https://jasonindata.com", "flow"))
+    links = " &nbsp;&middot;&nbsp;\n  ".join(f'<a href="{u}">{t}</a>' for t, u in LINKS.items())
     (ROOT / "README.md").write_text(f'''<a href="{link}">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="featured-dark.svg">
-    <img src="featured-light.svg" width="100%" alt="Featured project: {html.escape(title)}">
+    {picture(title, scene)}
   </picture>
 </a>
 
-{"<br>".join(chr(10) + r if i else r for i, r in enumerate(rows))}
-
-[jasonindata.com](https://jasonindata.com)
+<p align="center">
+  {links}
+</p>
 ''')
     print("featured:", title)
 

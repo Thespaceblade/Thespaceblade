@@ -20,7 +20,7 @@ jobs:
         run: python3 sync.py /tmp/page.html
       - name: Commit if it changed
         run: |
-          git add README.md featured-dark.svg featured-light.svg
+          git add -A
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

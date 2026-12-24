@@ -1,14 +1,16 @@
 <a href="https://616nyc.jasonindata.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="featured-dark.svg">
-    <img src="featured-light.svg" width="100%" alt="Featured project: 616 NYC">
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/616-nyc.jpg">
+    <source type="image/avif" srcset="media/616-nyc.avif">
+    <img src="media/616-nyc.webp" alt="Featured project: 616 NYC" width="100%">
   </picture>
 </a>
 
-**[616 NYC](https://616nyc.jasonindata.com)** &nbsp; the MCU's New York, on a real 3D model of the city<br>
-**[F1 Corner Analysis](https://f1.jasonindata.com)** &nbsp; corner entry, apex and exit telemetry for every race<br>
-**[Flappy Fly](https://github.com/Thespaceblade/flappy-fly)** &nbsp; teaching a fruit-fly connectome to play Flappy Bird<br>
-**[SQL Lineage Engine](https://github.com/Thespaceblade/SQL-Column-Extractor)** &nbsp; column lineage across five SQL dialects<br>
-**[TarHeelRatings](https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe)** &nbsp; RateMyProfessors inside UNC course registration
-
-[jasonindata.com](https://jasonindata.com)
+<p align="center">
+  <a href="https://616nyc.jasonindata.com">616 NYC</a> &nbsp;&middot;&nbsp;
+  <a href="https://f1.jasonindata.com">F1 Corner Analysis</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Thespaceblade/flappy-fly">Flappy Fly</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Thespaceblade/SQL-Column-Extractor">SQL Lineage Engine</a> &nbsp;&middot;&nbsp;
+  <a href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">TarHeelRatings</a> &nbsp;&middot;&nbsp;
+  <a href="https://jasonindata.com">jasonindata.com</a>
+</p>
