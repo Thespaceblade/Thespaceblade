@@ -8,11 +8,17 @@
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://616nyc.jasonindata.com">616 NYC</a> &nbsp;&middot;&nbsp;
-  <a href="https://f1.jasonindata.com">F1 Corner Analysis</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Thespaceblade/flappy-fly">Flappy Fly</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Thespaceblade/SQL-Column-Extractor">SQL Lineage Engine</a> &nbsp;&middot;&nbsp;
-  <a href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">TarHeelRatings</a> &nbsp;&middot;&nbsp;
-  <a href="https://jasonindata.com">jasonindata.com</a>
-</p>
+### More projects
+
+<table>
+  <tr>
+    <td width="500" valign="top"><b><a href="https://f1.jasonindata.com">F1 Corner Analysis</a></b><br>Entry, apex and exit telemetry for every corner of a lap</td>
+    <td width="500" valign="top"><b><a href="https://github.com/Thespaceblade/flappy-fly">Flappy Fly</a></b><br>Teaching a fruit fly's real brain wiring to play Flappy Bird</td>
+  </tr>
+  <tr>
+    <td width="500" valign="top"><b><a href="https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe">TarHeelRatings</a></b><br>Professor ratings right inside UNC class registration</td>
+    <td width="500" valign="top"><b><a href="https://github.com/Thespaceblade/SQL-Column-Extractor">SQL Lineage Engine</a></b><br>Traces where every column comes from, in five SQL dialects</td>
+  </tr>
+</table>
+
+Everything else is at [jasonindata.com](https://jasonindata.com).

@@ -12,17 +12,22 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "scenes"))
 
 GH = "https://github.com/Thespaceblade/"
-# title on the site: (link, media or scene). Media is a recorded reel in media/; a scene is drawn by scenes/.
+# title on the site: (link, what it is, media or scene). Media is a recorded reel in media/; a scene is drawn by scenes/.
 PROJECTS = {
-    "616 NYC": ("https://616nyc.jasonindata.com", "media/616-nyc"),
-    "F1 Corner Analysis": ("https://f1.jasonindata.com", "f1_lap"),
-    "Flappy Fly": (GH + "flappy-fly", "flow"),
-    "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "flow"),
+    "616 NYC": ("https://616nyc.jasonindata.com", "Every MCU moment in New York, on a real 3D model of the city", "media/616-nyc"),
+    "F1 Corner Analysis": ("https://f1.jasonindata.com", "Entry, apex and exit telemetry for every corner of a lap", "f1_lap"),
+    "Flappy Fly": (GH + "flappy-fly", "Teaching a fruit fly's real brain wiring to play Flappy Bird", "flow"),
+    "TarHeelRatings": ("https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe",
+                       "Professor ratings right inside UNC class registration", "flow"),
+    "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
-LINKS = {t: p[0] for t, p in PROJECTS.items()} | {
-    "TarHeelRatings": "https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe",
-    "jasonindata.com": "https://jasonindata.com",
-}
+
+
+def grid(featured):
+    """The other projects, two to a row."""
+    cells = [f'    <td width="500" valign="top"><b><a href="{p[0]}">{t}</a></b><br>{p[1]}</td>' for t, p in PROJECTS.items() if t != featured][:4]
+    rows = ["  <tr>\n" + "\n".join(cells[i:i + 2]) + "\n  </tr>" for i in range(0, len(cells), 2)]
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
 def picture(title, scene):
@@ -45,8 +50,7 @@ def main():
     title = html.unescape(found.group(1)).strip()
     if not re.fullmatch(r"[\w .,:'&+/-]+", title):
         sys.exit(f"Unexpected project title: {title!r}")
-    link, scene = PROJECTS.get(title, ("https://jasonindata.com", "flow"))
-    links = " &nbsp;&middot;&nbsp;\n  ".join(f'<a href="{u}">{t}</a>' for t, u in LINKS.items())
+    link, _, scene = PROJECTS.get(title, ("https://jasonindata.com", "", "flow"))
     (ROOT / "README.md").write_text(f'''### Featured project
 
 <a href="{link}">
@@ -55,9 +59,11 @@ def main():
   </picture>
 </a>
 
-<p align="center">
-  {links}
-</p>
+### More projects
+
+{grid(title)}
+
+Everything else is at [jasonindata.com](https://jasonindata.com).
 ''')
     print("featured:", title)
 

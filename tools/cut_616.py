@@ -11,7 +11,8 @@ for k,t,y,_ in C:
     im=Image.new("RGBA",(W*2,H*2)); d=ImageDraw.Draw(im)
     for r in range(H*2):
         f=max(0,(r/(H*2)-.66)/.34); d.line([(0,r),(W*2,r)],fill=(4,7,14,int(190*f**1.4)))
-    d.text((76,H*2-178),"616 NYC",font=font(36,1),fill="white"); d.text((78,H*2-90),t,font=font(20,0),fill="white"); d.text((W*2-76,H*2-90),y,font=font(20,0),fill="white",anchor="ra")
+    d.text((76,H*2-178),"616 NYC",font=font(36,1),fill="white"); d.text((78,H*2-90),"Every MCU moment in New York, on a real 3D model of the city",font=font(20,0),fill="white")
+    d.text((W*2-76,H*2-90),f"{t}, {y}",font=font(20,0),fill="white",anchor="ra")
     im.resize((W,H),Image.LANCZOS).save(f"ov/{k}.png")
 seq=C+[C[0]]; a=[]; f=""; L=[]
 for i,(k,_,_,g) in enumerate(seq):
