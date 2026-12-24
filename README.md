@@ -1,3 +1,5 @@
+### Featured project
+
 <a href="https://616nyc.jasonindata.com">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/616-nyc.jpg">

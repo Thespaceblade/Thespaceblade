@@ -47,7 +47,9 @@ def main():
         sys.exit(f"Unexpected project title: {title!r}")
     link, scene = PROJECTS.get(title, ("https://jasonindata.com", "flow"))
     links = " &nbsp;&middot;&nbsp;\n  ".join(f'<a href="{u}">{t}</a>' for t, u in LINKS.items())
-    (ROOT / "README.md").write_text(f'''<a href="{link}">
+    (ROOT / "README.md").write_text(f'''### Featured project
+
+<a href="{link}">
   <picture>
     {picture(title, scene)}
   </picture>

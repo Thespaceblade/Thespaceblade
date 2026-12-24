@@ -1,0 +1,125 @@
+[
+ {
+  "key": "battle",
+  "label": "Stark Tower",
+  "warm": 3,
+  "move": {
+   "from": {
+    "off": [
+     0,
+     365,
+     0
+    ],
+    "h": 240,
+    "fov": 58,
+    "az": 288,
+    "r": 560
+   },
+   "to": {
+    "off": [
+     0,
+     365,
+     0
+    ],
+    "h": 240,
+    "fov": 58,
+    "az": 320,
+    "r": 510
+   },
+   "secs": 6.3
+  }
+ },
+ {
+  "key": "ultron",
+  "label": "Avengers Tower",
+  "warm": 2,
+  "move": {
+   "from": {
+    "off": [
+     0,
+     205,
+     0
+    ],
+    "fov": 44,
+    "az": 128,
+    "r": 320,
+    "h": 255
+   },
+   "to": {
+    "off": [
+     0,
+     205,
+     0
+    ],
+    "fov": 44,
+    "az": 160,
+    "r": 295,
+    "h": 240
+   },
+   "secs": 6.3
+  }
+ },
+ {
+  "key": "liberty",
+  "label": "Statue of Liberty",
+  "warm": 2,
+  "move": {
+   "from": {
+    "off": [
+     0,
+     76,
+     0
+    ],
+    "h": 45,
+    "fov": 47,
+    "az": -24,
+    "r": 175
+   },
+   "to": {
+    "off": [
+     0,
+     76,
+     0
+    ],
+    "h": 45,
+    "fov": 47,
+    "az": 14,
+    "r": 160
+   },
+   "secs": 6.3
+  }
+ },
+ {
+  "key": "incursion",
+  "label": "One World Trade Center",
+  "warm": 1,
+  "centered": true,
+  "move": {
+   "from": {
+    "off": [
+     0,
+     0,
+     0
+    ],
+    "fov": 20,
+    "rel": true,
+    "az": -3.5,
+    "r": 1,
+    "h": 0
+   },
+   "to": {
+    "off": [
+     0,
+     0,
+     0
+    ],
+    "fov": 20,
+    "rel": true,
+    "az": 2.5,
+    "r": 0.9,
+    "h": 15
+   },
+   "secs": 6.3
+  }
+ }
+]
