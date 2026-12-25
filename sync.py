@@ -22,6 +22,12 @@ PROJECTS = {
     "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
 
+ABOUT = """### Hi, I'm Jason
+
+I study data science at UNC Chapel Hill, and I'm an incoming data science analyst at Wells Fargo.
+I like finding the structure in things, whether that's a race lap, a fruit fly's brain or a city, and building something you can play with.
+Away from the keyboard, I'm usually at a different one: I play piano and once ran a community piano academy."""
+
 
 def grid(featured):
     """The other projects, two to a row."""
@@ -51,7 +57,9 @@ def main():
     if not re.fullmatch(r"[\w .,:'&+/-]+", title):
         sys.exit(f"Unexpected project title: {title!r}")
     link, _, scene = PROJECTS.get(title, ("https://jasonindata.com", "", "flow"))
-    (ROOT / "README.md").write_text(f'''### Featured project
+    (ROOT / "README.md").write_text(f'''{ABOUT}
+
+### Featured project
 
 <a href="{link}">
   <picture>
