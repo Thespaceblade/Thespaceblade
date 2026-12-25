@@ -22,11 +22,8 @@ PROJECTS = {
     "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
 
-ABOUT = """### Hi, I'm Jason
-
-I study data science at UNC Chapel Hill, and I'm an incoming data science analyst at Wells Fargo.
-I like finding the structure in things, whether that's a race lap, a fruit fly's brain or a city, and building something you can play with.
-Away from the keyboard, I'm usually at a different one: I play piano and once ran a community piano academy."""
+ABOUT = """i put a fruit fly's brain in [flappy bird](https://github.com/Thespaceblade/flappy-fly).<br>
+i also built a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose."""
 
 
 def grid(featured):
