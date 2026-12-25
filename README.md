@@ -1,7 +1,4 @@
-BS in DS @ UNC. here's my bs:
-
-- a fruit fly's brain playing [flappy bird](https://github.com/Thespaceblade/flappy-fly)
-- a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose
+bs ds @ unc, more bs below
 
 ### Featured project
 

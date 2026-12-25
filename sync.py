@@ -22,10 +22,7 @@ PROJECTS = {
     "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
 
-ABOUT = """BS in DS @ UNC. here's my bs:
-
-- a fruit fly's brain playing [flappy bird](https://github.com/Thespaceblade/flappy-fly)
-- a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose"""
+ABOUT = "bs ds @ unc, more bs below"
 
 
 def picture(title, scene):
