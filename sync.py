@@ -28,13 +28,6 @@ so far i've put a fruit fly's brain in [flappy bird](https://github.com/Thespace
 and built a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose."""
 
 
-def grid(featured):
-    """The other projects, two to a row."""
-    cells = [f'    <td width="500" valign="top"><b><a href="{p[0]}">{t}</a></b><br>{p[1]}</td>' for t, p in PROJECTS.items() if t != featured][:4]
-    rows = ["  <tr>\n" + "\n".join(cells[i:i + 2]) + "\n  </tr>" for i in range(0, len(cells), 2)]
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
-
-
 def picture(title, scene):
     alt = f'alt="Featured project: {html.escape(title)}" width="100%"'
     if scene.startswith("media/"):
@@ -66,11 +59,7 @@ def main():
   </picture>
 </a>
 
-### More projects
-
-{grid(title)}
-
-Everything else is at [jasonindata.com](https://jasonindata.com).
+More at [jasonindata.com](https://jasonindata.com).
 ''')
     print("featured:", title)
 
