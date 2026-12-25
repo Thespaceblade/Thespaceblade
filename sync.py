@@ -22,10 +22,10 @@ PROJECTS = {
     "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
 
-ABOUT = """getting a BS in data science. mostly the BS.
+ABOUT = """BS in DS @ UNC. here's my bs:
 
-so far i've put a fruit fly's brain in [flappy bird](https://github.com/Thespaceblade/flappy-fly)
-and built a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose."""
+- a fruit fly's brain playing [flappy bird](https://github.com/Thespaceblade/flappy-fly)
+- a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose"""
 
 
 def picture(title, scene):
