@@ -22,8 +22,10 @@ PROJECTS = {
     "SQL Lineage Engine": (GH + "SQL-Column-Extractor", "Traces where every column comes from, in five SQL dialects", "flow"),
 }
 
-ABOUT = """i put a fruit fly's brain in [flappy bird](https://github.com/Thespaceblade/flappy-fly).<br>
-i also built a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose."""
+ABOUT = """getting a BS in data science. mostly the BS.
+
+so far i've put a fruit fly's brain in [flappy bird](https://github.com/Thespaceblade/flappy-fly)
+and built a website that gets [depressed](https://depressiondashboard.jasonindata.com) when my teams lose."""
 
 
 def grid(featured):
