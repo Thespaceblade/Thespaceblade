@@ -1,0 +1,6 @@
+const {chromium}=require("playwright"),fs=require("fs");
+// cap.js <out> <scale> <frames|t,t,t> name[:part/of] ...
+const [out,scale,fr,...names]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",args:["--allow-file-access-from-files","--use-angle=metal","--enable-gpu","--ignore-gpu-blocklist"]});
+await Promise.all(names.map(async nm=>{const [n,pt="0/1"]=nm.split(":"),[k,m]=pt.split("/").map(Number);const p=await b.newPage({viewport:{width:1280,height:640},deviceScaleFactor:+scale});p.on("pageerror",e=>console.log(n,e.message));await p.goto("file://"+__dirname+`/${n}.html`);await p.waitForFunction("window.ok",{timeout:20000}).catch(e=>console.log(n,"not ready"));await p.evaluate(async()=>{draw(0);await document.fonts.ready});await p.waitForTimeout(500);
+fs.mkdirSync(`${out}/${n}`,{recursive:true});const T=fr.includes(".")?fr.split(",").map(Number):Array.from({length:+fr},(_,i)=>i/+fr);for(let i=k;i<T.length;i+=m){await p.evaluate(t=>{draw(t);return new Promise(r=>requestAnimationFrame(r))},T[i]);await p.screenshot({path:`${out}/${n}/${String(i).padStart(4,"0")}.jpg`,type:"jpeg",quality:95})}}));await b.close()})()
