@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><style>@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@600&display=block');
+*{margin:0;box-sizing:border-box}body{width:1280px;height:640px;overflow:hidden;position:relative}body>*{position:absolute}canvas,svg.f{left:0;top:0}
+.cap{left:44px;right:44px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;z-index:9;font-size:25px}.cap span:last-child{font-size:20px;opacity:.85}body{background:radial-gradient(900px 500px at 68% 60%,#4a0505,#0a0202 70%,#050505);color:#fff;font-family:'Barlow Condensed';font-weight:700}
+#t{left:44px;top:14px;font-size:236px;line-height:.83;letter-spacing:-.015em;text-transform:uppercase}#t i{font-style:normal;color:#ff1e1e}
+.cap{font-size:30px;font-weight:600}.cap span:last-child{font:600 21px 'IBM Plex Mono'}</style><div id=t><i>F1</i> Corner<br>Analysis</div><canvas id=c width=1280 height=640></canvas>
+<div style="left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#050202e0)"></div><div class=cap><span style="visibility:hidden">Every lap, taken apart one corner at a time</span><span id=hud></span></div>
+<script src=lap.js></script><script type=module>
+import * as T from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);R.setSize(1280,640);
+const s=new T.Scene,cam=new T.PerspectiveCamera(30,2,.1,100);const L=LAP.loc.filter(p=>p[0]>=0&&p[0]<=LAP.lap),xs=L.map(p=>p[1]),ys=L.map(p=>p[2]);
+const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,k=9.4/Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+const pt=L.map(p=>new T.Vector3((p[2]-cy)*k,0,(p[1]-cx)*k));const cur=new T.CatmullRomCurve3(pt,true,'centripetal');cur.arcLengthDivisions=4000;
+const N=1400,w=.17,D=.62,pos=[],idx=[],pos2=[],idx2=[];for(let i=0;i<=N;i++){const u=i/N,p=cur.getPointAt(u%1),d=cur.getTangentAt(u%1),n=new T.Vector3(-d.z,0,d.x).multiplyScalar(w);
+ const a=p.clone().add(n),b=p.clone().sub(n);pos.push(a.x,0,a.z,b.x,0,b.z);pos2.push(a.x,0,a.z,a.x,-D,a.z,b.x,0,b.z,b.x,-D,b.z);if(i<N){const q=2*i,r=4*i;idx.push(q,q+1,q+2,q+1,q+3,q+2);idx2.push(r,r+1,r+4,r+1,r+5,r+4,r+2,r+6,r+3,r+3,r+6,r+7)}}
+const G=(p,i)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(i);g.computeVertexNormals();return g};
+const top=new T.Mesh(G(pos,idx),new T.MeshBasicMaterial({color:0xe01212,side:2}));s.add(top);
+s.add(new T.Mesh(G(pos2,idx2),new T.ShaderMaterial({side:2,vertexShader:'varying float y;varying vec3 n;void main(){y=position.y;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying float y;varying vec3 n;void main(){float l=.45+.4*abs(dot(normalize(n),normalize(vec3(.5,0.,.8))));gl_FragColor=vec4(mix(vec3(.09,.0,.0),vec3(.62,.03,.03),1.+y/${D})*l*1.5,1.);}`})));
+const edge=o=>{const p=[];for(let i=0;i<=N;i++)p.push(pos[6*i+o],.004,pos[6*i+o+2]);const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));s.add(new T.Line(g,new T.LineBasicMaterial({color:0xff7a6a})))};edge(0);edge(3);
+for(let i=0;i<130;i++){const u=i/130,p=cur.getPointAt(u),d=cur.getTangentAt(u);const m=new T.Mesh(new T.PlaneGeometry(.022,.09),new T.MeshBasicMaterial({color:0xffc2b0,side:2}));m.position.set(p.x,.006,p.z);m.rotation.set(-Math.PI/2,0,Math.atan2(d.x,d.z));s.add(m)}
+const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.18,'#fff');gr.addColorStop(.3,'rgba(130,215,255,.75)');gr.addColorStop(1,'rgba(60,160,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const tx=new T.CanvasTexture(cv);
+const sp=[];for(let i=0;i<46;i++){const m=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false,depthTest:false,opacity:i?.42*(1-i/46):1}));m.scale.setScalar(i?.34*(1-i/60):.62);s.add(m);sp.push(m)}
+const at=x=>{x=((x%LAP.lap)+LAP.lap)%LAP.lap;let i=L.findIndex(p=>p[0]>x);if(i<1)i=i<0?L.length-1:1;const a=L[i-1],b=L[i],f=Math.max(0,Math.min(1.2,(x-a[0])/(b[0]-a[0])));return cur.getPoint(((i-1+f)/L.length)%1)};
+const spd=x=>{let i=LAP.car.findIndex(p=>p[0]>x);if(i<1)i=i<0?LAP.car.length-1:1;const a=LAP.car[i-1],b=LAP.car[i];return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])))};
+window.draw=t=>{const x=t*LAP.lap,A=.5+.2*Math.sin(2*Math.PI*t);cam.position.set(15.2*Math.sin(A),10.6+.5*Math.cos(2*Math.PI*t),15.2*Math.cos(A));cam.lookAt(0,0,0);cam.setViewOffset(1280,640,-235,-128,1280,640);
+ sp.forEach((m,i)=>{const p=at(x-i*.09);m.position.set(p.x,.06,p.z)});R.render(s,cam);const mm=Math.floor(x/60),ss=(x%60).toFixed(1).padStart(4,'0');hud.textContent=`VER  Spa  ${mm}:${ss}  ${String(Math.round(spd(x))).padStart(3,' ')} km/h`;hud.style.whiteSpace='pre'};window.ok=1</script>
