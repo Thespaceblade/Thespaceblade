@@ -2,7 +2,7 @@ bs ds @ unc, more bs below
 
 ### Featured project
 
-<a href="https://616nyc.jasonindata.com">
+<a href="https://616.jasonindata.com">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/616-nyc.jpg">
     <source type="image/avif" srcset="media/616-nyc.avif">
