@@ -7,7 +7,7 @@ W=lambda n,h:open(n+".html","w").write(h)
 # ---- F1
 W("f1",(HEAD%("Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@600",'''body{background:radial-gradient(900px 500px at 68%% 60%%,#4a0505,#0a0202 70%%,#050505);color:#fff;font-family:'Barlow Condensed';font-weight:700}
 #t{left:44px;top:14px;font-size:236px;line-height:.83;letter-spacing:-.015em;text-transform:uppercase}#t i{font-style:normal;color:#ff1e1e}
-.cap{font-size:30px;font-weight:600}.cap span:last-child{font:600 21px 'IBM Plex Mono'}''')).replace("%%","%")+'''<div id=t><i>F1</i> Corner<br>Analysis</div><canvas id=c width=1280 height=640></canvas>
+.cap{font-size:30px;font-weight:600}.cap span:last-child{font:600 21px 'IBM Plex Mono'}''')).replace("%%","%")+'''<div id=t>Tel<i>apex</i></div><canvas id=c width=1280 height=640></canvas>
 <div style="left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#050202e0)"></div><div class=cap><span>Every lap, taken apart one corner at a time</span><span id=hud></span></div>
 <script src=lap.js></script><script type=module>
 import * as T from 'https://unpkg.com/three@0.160.0/build/three.module.js';
