@@ -15,7 +15,7 @@ GH = "https://github.com/Thespaceblade/"
 # title on the site: (link, what it is, media or scene). Media is a recorded reel in media/; a scene is drawn by scenes/.
 PROJECTS = {
     "616": ("https://616.jasonindata.com", "Every MCU moment in New York, on a real 3D model of the city", "media/616-nyc"),
-    "F1 Corner Analysis": ("https://f1.jasonindata.com", "Entry, apex and exit telemetry for every corner of a lap", "f1_lap"),
+    "Telapex": ("https://telapex.jasonindata.com", "Entry, apex and exit telemetry for every corner of a lap", "f1_lap"),
     "Flappy Fly": (GH + "flappy-fly", "Teaching a fruit fly's real brain wiring to play Flappy Bird", "flow"),
     "TarHeelRatings": ("https://chromewebstore.google.com/detail/tarheelratings/cgjnhcegedkmibkaonhkomledeobanbe",
                        "Professor ratings right inside UNC class registration", "flow"),
